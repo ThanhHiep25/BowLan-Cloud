@@ -322,7 +322,7 @@ const AffiliateRegisterPage: React.FC = () => {
             </div>
             <div className="ml-2 text-sm">
                 <label htmlFor="terms" className="text-slate-400 cursor-pointer select-none">
-                  Tôi đồng ý với <Link href="/pages/servicesBowlan" className="text-[#f97316] hover:text-white">Chính sách Affiliate</Link> và <Link href="#" className="text-[#f97316] hover:text-white">Điều khoản dịch vụ</Link>.
+                  Tôi đồng ý với <Link href="/pages/partners#affiliate" className="text-[#f97316] hover:text-white">Chính sách Affiliate</Link> và <Link href="/pages/terms" className="text-[#f97316] hover:text-white">Điều khoản dịch vụ</Link>.
                 </label>
                 {errors.agreeTerms && <p className="text-red-500 text-xs mt-1" role="alert">{errors.agreeTerms}</p>}
             </div>
@@ -340,7 +340,7 @@ const AffiliateRegisterPage: React.FC = () => {
           </button>
         </form>
         <div className="mt-8 text-center">
-            <Link href="/pages/servicesBowlan" className="inline-flex items-center text-slate-500 hover:text-white text-sm transition-colors">
+            <Link href="/pages/partners" className="inline-flex items-center text-slate-500 hover:text-white text-sm transition-colors">
                 <ArrowLeft size={14} className="mr-1" aria-hidden="true" /> Quay lại trang Đối tác
             </Link>
         </div>

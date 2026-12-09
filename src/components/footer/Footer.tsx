@@ -1,81 +1,133 @@
-
 import React from 'react';
 import Link from 'next/link';
-import { Facebook,Mail, Phone, MapPin, Send } from 'lucide-react';
 import Image from 'next/image';
+import { Facebook, Mail, Phone, MapPin, Send, MessageCircle } from 'lucide-react';
+
+const serviceLinks = [
+  { label: 'Cloud Server', href: '/pages/products?tab=Cloud%20Server' },
+  { label: 'Private Proxy', href: '/pages/products?tab=Proxy%20Server' },
+  { label: 'Thuê Máy Chủ Vật Lý', href: '/pages/products?tab=M%C3%A1y%20ch%E1%BB%A7%20v%E1%BA%ADt%20l%C3%BD' },
+  { label: 'Anti-DDoS', href: '/pages/products?tab=Anti-DDoS' },
+];
+
+const supportLinks = [
+  { label: 'Liên hệ hỗ trợ', href: '/pages/contact' },
+  { label: 'Cam kết dịch vụ', href: '/pages/commitment' },
+  { label: 'Chính sách hoàn tiền', href: '/pages/refund' },
+  { label: 'Tài liệu API Developer', href: '/pages/partners#api' },
+  { label: 'Trạng thái hệ thống', href: '/pages/status' },
+];
+
+const socialLinks = [
+  { label: 'Facebook', href: 'https://www.facebook.com/', icon: Facebook },
+  { label: 'Zalo', href: 'https://zalo.me/0937349707', icon: MessageCircle },
+  { label: 'Telegram', href: 'https://t.me/Bowlan', icon: Send },
+];
 
 const Footer: React.FC = () => {
   return (
-    <footer className="bg-black border-t border-white/10 pt-12 md:pt-16 pb-8">
+    <footer className="relative bg-[#070707] border-t border-white/10 pt-14 md:pt-16 pb-24 lg:pb-10 overflow-hidden">
+      <div
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[520px] h-px"
+        style={{ background: 'linear-gradient(90deg, transparent, rgba(249,115,22,0.5), transparent)' }}
+      />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand Info */}
-          <div>
-            <div className="flex items-center space-x-2 mb-4">
-              <div className=" p-1.5 rounded-lg">
-                <Image src="/logo.png" alt="BowlanCloud Logo" width={32} height={32} className="object-contain" />
-              </div>
-              <span className="text-2xl font-bold text-white">BowlanCloud</span>
-            </div>
-            <p className="text-slate-400 text-sm mb-6 leading-relaxed">
-              Nhà cung cấp giải pháp hạ tầng Cloud Server, Proxy và Anti-DDoS chất lượng cao hàng đầu Việt Nam.
+          <div className="lg:col-span-4">
+            <Link href="/" className="inline-flex items-center space-x-2.5 mb-4">
+              <Image src="/logo.png" alt="BowlanCloud Logo" width={32} height={32} className="w-8 h-8 object-contain" />
+              <span className="text-2xl font-bold text-white tracking-tight">
+                Bowlan<span className="text-orange-400">Cloud</span>
+              </span>
+            </Link>
+            <p className="text-slate-400 text-sm mb-6 leading-relaxed max-w-sm">
+              Nhà cung cấp giải pháp hạ tầng Cloud Server, Máy chủ vật lý, Proxy và Anti-DDoS hiệu năng cao tại Việt Nam.
             </p>
-            <div className="flex space-x-4">
-              <a href="https://www.facebook.com/" aria-label="Facebook" title="Facebook" className="text-slate-400 hover:text-[#f97316] flex items-center justify-center transition-colors bg-white/5 h-14 w-14 p-2 rounded-full"><Facebook size={18} /></a>
-              <a href="https://twitter.com/" aria-label="Twitter" title="Twitter" className="text-slate-400 hover:text-[#f97316] flex items-center justify-center transition-colors bg-white/5 h-14 w-14 p-2 rounded-full">Zalo</a>
-              <a href="https://www.linkedin.com/" aria-label="LinkedIn" title="LinkedIn"  className="text-slate-400 hover:text-[#f97316]  flex items-center justify-center transition-colors bg-white/5 h-14 w-14 p-2 rounded-full"><Send size={18} /></a>
+            <div className="flex items-center gap-2.5">
+              {socialLinks.map(({ label, href, icon: Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  title={label}
+                  className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:border-[#f97316]/50 hover:bg-white/10 flex items-center justify-center transition-all"
+                >
+                  <Icon size={17} />
+                </a>
+              ))}
             </div>
           </div>
 
           {/* Services */}
-          <div>
-            <h3 className="text-white font-bold text-lg mb-6 border-l-4 border-[#f97316] pl-3">Dịch vụ</h3>
+          <div className="lg:col-span-2">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-white mb-5">Dịch vụ</h3>
             <ul className="space-y-3">
-              <li><Link href="/pages/products?tab=Cloud%20Server" className="text-slate-400 hover:text-[#f97316] text-sm transition-colors">Cloud Server</Link></li>
-              <li><Link href="/pages/products?tab=Proxy%20Server" className="text-slate-400 hover:text-[#f97316] text-sm transition-colors">Private Proxy</Link></li>
-              <li><Link href="/pages/products?tab=Máy%20chủ%20vật%20lý" className="text-slate-400 hover:text-[#f97316] text-sm transition-colors">Thuê Máy Chủ Vật Lý</Link></li>
-              <li><Link href="/pages/products?tab=Anti-DDoS" className="text-slate-400 hover:text-[#f97316] text-sm transition-colors">Anti-DDoS</Link></li>
+              {serviceLinks.map((item) => (
+                <li key={item.label}>
+                  <Link href={item.href} className="text-slate-400 hover:text-white text-sm transition-colors">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Support */}
-          <div>
-            <h3 className="text-white font-bold text-lg mb-6 border-l-4 border-[#0ea5e9] pl-3">Hỗ trợ</h3>
+          <div className="lg:col-span-3">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-white mb-5">Hỗ trợ & Tài liệu</h3>
             <ul className="space-y-3">
-              <li><a href="#" className="text-slate-400 hover:text-white text-sm transition-colors">Trung tâm trợ giúp (Help Center)</a></li>
-              <li><Link href="/pages/commitment" className="text-slate-400 hover:text-white text-sm transition-colors">Cam kết dịch vụ</Link></li>
-              <li><Link href="/pages/refund" className="text-slate-400 hover:text-white text-sm transition-colors">Chính sách hoàn tiền</Link></li>
-              <li><Link href="/pages/partners#api" className="text-slate-400 hover:text-white text-sm transition-colors">Tài liệu API Developer</Link></li>
-              <li><Link href="/pages/status" className="text-slate-400 hover:text-white text-sm transition-colors">Trạng thái hệ thống (Status)</Link></li>
-              <li><Link href="/pages/privacy" className="text-slate-400 hover:text-white text-sm transition-colors">Chính sách bảo mật</Link></li>
-              <li><Link href="/pages/terms" className="text-slate-400 hover:text-white text-sm transition-colors">Điều khoản sử dụng</Link></li>
+              {supportLinks.map((item) => (
+                <li key={item.label}>
+                  <Link href={item.href} className="text-slate-400 hover:text-white text-sm transition-colors">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Contact */}
-          <div>
-            <h3 className="text-white font-bold text-lg mb-6 border-l-4 border-green-500 pl-3">Liên hệ</h3>
-            <ul className="space-y-4">
-              <li className="flex items-start space-x-3">
-                <MapPin className="h-5 w-5 text-[#f97316] shrink-0 mt-0.5" />
-                <span className="text-slate-400 text-sm">Phường Lái Thiêu, Thành Phố Hồ Chí Minh</span>
+          <div className="lg:col-span-3">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-white mb-5">Liên hệ</h3>
+            <ul className="space-y-3.5 text-sm">
+              <li className="flex items-start gap-3">
+                <MapPin className="h-4 w-4 text-[#f97316] shrink-0 mt-1" />
+                <span className="text-slate-400 leading-relaxed">Phường Lái Thiêu, Thành Phố Hồ Chí Minh</span>
               </li>
-              <li className="flex items-center space-x-3">
-                <Phone className="h-5 w-5 text-[#f97316] shrink-0" />
-                <span className="text-white font-bold text-sm">0937.349.707</span>
+              <li>
+                <a href="tel:0937349707" className="flex items-center gap-3 text-slate-300 hover:text-white transition-colors">
+                  <Phone className="h-4 w-4 text-[#f97316] shrink-0" />
+                  <span className="font-semibold">0937.349.707</span>
+                </a>
               </li>
-              <li className="flex items-center space-x-3">
-                <Mail className="h-5 w-5 text-[#f97316] shrink-0" />
-                <span className="text-slate-400 text-sm">support@bowlan.net</span>
+              <li>
+                <a href="mailto:support@bowlan.net" className="flex items-center gap-3 text-slate-400 hover:text-white transition-colors">
+                  <Mail className="h-4 w-4 text-[#f97316] shrink-0" />
+                  <span>support@bowlan.net</span>
+                </a>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 md:mt-16 pt-8 border-t border-white/10 text-center">
-          <p className="text-slate-600 text-sm">
+        {/* Bottom Bar */}
+        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-slate-500 text-xs">
             &copy; {new Date().getFullYear()} Bowlan Solutions. All rights reserved.
           </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
+            <Link href="/pages/privacy" className="hover:text-white transition-colors">
+              Chính sách bảo mật
+            </Link>
+            <Link href="/pages/terms" className="hover:text-white transition-colors">
+              Điều khoản sử dụng
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

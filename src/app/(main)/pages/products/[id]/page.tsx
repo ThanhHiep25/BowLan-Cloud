@@ -5,6 +5,7 @@ import { useRouter, useParams } from 'next/navigation';
 import { ArrowLeft, Server, Globe, Clock, CheckCircle, Database, Shield, Loader2, CreditCard } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { PRODUCT_PLANS } from '../../../../../../constants';
+import { ProductType } from '../../../../../../types';
 
 
 const OS_OPTIONS = [
@@ -50,23 +51,26 @@ const ProductConfigPage: React.FC = () => {
     }
   }, [product, router]);
 
-  const totalPrice = useMemo(() => {
-    if (!product) return 0;
-    
-    // Extract numeric value from string like "150.000đ/tháng"
-    const basePrice = parseInt(product.price.replace(/\D/g, ''));
-    
-    const osPrice = OS_OPTIONS.find(os => os.id === selectedOS)?.price || 0;
+  const requiresOS = product?.type === ProductType.CLOUD_SERVER || product?.type === ProductType.DEDICATED;
+
+  const { totalPrice, discountAmount } = useMemo(() => {
+    if (!product) return { totalPrice: 0, discountAmount: 0 };
+
+    const basePrice = parseInt(product.price.replace(/\D/g, ''), 10) || 0;
+    const osPrice = requiresOS ? (OS_OPTIONS.find(os => os.id === selectedOS)?.price || 0) : 0;
     const locationPrice = LOCATIONS.find(loc => loc.id === selectedLocation)?.extra || 0;
-    
+
     const monthlyTotal = basePrice + osPrice + locationPrice;
     const totalBeforeDiscount = monthlyTotal * billingCycle;
-    
+
     const discountPercent = BILLING_CYCLES.find(c => c.id === billingCycle)?.discount || 0;
-    const discountAmount = totalBeforeDiscount * (discountPercent / 100);
-    
-    return totalBeforeDiscount - discountAmount;
-  }, [product, selectedOS, selectedLocation, billingCycle]);
+    const discount = totalBeforeDiscount * (discountPercent / 100);
+
+    return {
+      totalPrice: totalBeforeDiscount - discount,
+      discountAmount: discount,
+    };
+  }, [product, requiresOS, selectedOS, selectedLocation, billingCycle]);
 
   if (!product) return null;
 
@@ -84,7 +88,7 @@ const ProductConfigPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#0a0a0a] mt-10 min-h-screen py-12 md:py-16">
+    <div className="bg-[#0a0a0a] min-h-screen pt-28 pb-16">
        <div className="container mx-auto px-4">
           {/* Breadcrumb */}
           <div className="mb-8">
@@ -146,10 +150,11 @@ const ProductConfigPage: React.FC = () => {
                     </div>
                 </div>
 
-                {/* OS Selection */}
+                {/* OS Selection (only for Cloud Server & Dedicated) */}
+                {requiresOS && (
                 <div className="bg-[#171717] border border-white/10 rounded-2xl p-6">
                     <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                        <Database size={20} className="text-green-500" /> Chọn Hệ điều hành
+                        <Database size={20} className="text-green-500" /> Chọn hệ điều hành
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {OS_OPTIONS.map(os => (
@@ -179,6 +184,7 @@ const ProductConfigPage: React.FC = () => {
                         ))}
                     </div>
                 </div>
+                )}
                 {/* Billing Cycle */}
                 <div className="bg-[#171717] border border-white/10 rounded-2xl p-6">
                     <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
@@ -232,10 +238,12 @@ const ProductConfigPage: React.FC = () => {
                                  <span>Datacenter:</span>
                                  <span className="text-white">{LOCATIONS.find(l => l.id === selectedLocation)?.name}</span>
                              </div>
-                             <div className="flex justify-between text-slate-300">
-                                 <span>Hệ điều hành:</span>
-                                 <span className="text-white">{OS_OPTIONS.find(o => o.id === selectedOS)?.name}</span>
-                             </div>
+                             {requiresOS && (
+                               <div className="flex justify-between text-slate-300">
+                                   <span>Hệ điều hành:</span>
+                                   <span className="text-white">{OS_OPTIONS.find(o => o.id === selectedOS)?.name}</span>
+                               </div>
+                             )}
                              <div className="flex justify-between text-slate-300">
                                  <span>Chu kỳ:</span>
                                  <span className="text-white">{BILLING_CYCLES.find(c => c.id === billingCycle)?.name}</span>
@@ -247,9 +255,9 @@ const ProductConfigPage: React.FC = () => {
                                  <span className="text-slate-400 text-sm">Tổng tiền</span>
                                  <span className="text-2xl font-bold text-[#f97316]">{totalPrice.toLocaleString()}đ</span>
                              </div>
-                             {billingCycle > 1 && (
+                             {discountAmount > 0 && (
                                  <div className="text-right text-xs text-green-400">
-                                     Đã tiết kiệm {(totalPrice * 0.2).toLocaleString()}đ
+                                     Đã tiết kiệm {discountAmount.toLocaleString()}đ
                                  </div>
                              )}
                          </div>

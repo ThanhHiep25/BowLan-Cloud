@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { AuthProvider } from "@/context/AuthContext";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-sans",
+  subsets: ["latin", "vietnamese"],
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+  variable: "--font-mono",
   subsets: ["latin"],
 });
 
@@ -57,7 +57,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en">
+    <html lang="vi">
       <head>
         {/* Preload hero background images for LCP optimization */}
         <link rel="preload" as="image" href="/bg-nav/photo-1451187580459-43490279c0fa.avif" fetchPriority="high" />
@@ -65,7 +65,7 @@ export default function RootLayout({
         <link rel="preload" as="image" href="/bg-nav/photo-1550751827-4bd374c3f58b.avif" />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${plusJakarta.variable} ${geistMono.variable} antialiased`}
       >
         <script
           type="application/ld+json"

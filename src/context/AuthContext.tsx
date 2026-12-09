@@ -78,8 +78,11 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       avatar: `https://ui-avatars.com/api/?name=${data.fullName}&background=f97316&color=fff`
     };
 
-    // Store in a "fake database" for the login simulation to pick up later
-    localStorage.setItem('bowlancloud_registered_db', JSON.stringify(data));
+    // Store non-sensitive profile fields for the demo login simulation
+    localStorage.setItem(
+      'bowlancloud_registered_db',
+      JSON.stringify({ fullName: data.fullName, email: data.email, phone: data.phone })
+    );
 
     setUser(newUser);
     localStorage.setItem('bowlancloud_user', JSON.stringify(newUser));

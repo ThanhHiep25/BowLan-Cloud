@@ -1,5 +1,5 @@
 'use client';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, ChevronDown, Search, Home, LayoutGrid, BookOpen, User, LogOut, Settings, Bell, ChartNetwork } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
@@ -25,6 +25,7 @@ const Navbar: React.FC = () => {
 
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isHydrated, setIsHydrated] = useState(false);
+  const profileRef = useRef<HTMLDivElement>(null);
 
   // Mark hydration complete after first render (synchronously to prevent mismatch)
   React.useLayoutEffect(() => {
@@ -61,26 +62,28 @@ const Navbar: React.FC = () => {
     return () => { document.body.style.overflow = 'unset'; };
   }, [isOpen]);
 
+  // Close profile dropdown on outside click or Escape
+  useEffect(() => {
+    if (!isProfileOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (profileRef.current && !profileRef.current.contains(e.target as Node)) {
+        setIsProfileOpen(false);
+      }
+    };
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsProfileOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleEscape);
+    };
+  }, [isProfileOpen]);
+
   const closeMenu = () => {
     setIsOpen(false);
     setActiveDropdown(null);
-  };
-
-  const handleNavigation = (path: string) => {
-    closeMenu();
-
-    if (path.includes('#')) {
-      const [pathname, hash] = path.split('#');
-      if (pathname === '' || pathname === '/') {
-        router.push('/' + (hash ? '#' + hash : ''));
-        setTimeout(() => {
-          const element = document.getElementById(hash);
-          if (element) element.scrollIntoView({ behavior: 'smooth' });
-        }, 100);
-      }
-    } else {
-      router.push(path);
-    }
   };
 
   const toggleDropdown = (name: string) => {
@@ -109,10 +112,8 @@ const Navbar: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
-            <Link href="/" className="flex items-center space-x-2 group z-50" onClick={closeMenu}>
-              <div className="p-2 rounded-lg shadow-lg shadow-[#f97316]/20 lg:hover:shadow-[#f97316]/40 transition-shadow duration-200">
-                <Image src="/logo.png" alt="BowlanCloud Logo" width={32} height={32} className="w-8 h-8 object-contain" />
-              </div>
+            <Link href="/" className="flex items-center space-x-2.5 group z-50" onClick={closeMenu}>
+              <Image src="/logo.png" alt="BowlanCloud Logo" width={32} height={32} className="w-8 h-8 object-contain" />
               <span className="text-2xl font-bold text-white tracking-tight">
                 Bowlan<span className="text-orange-400 font-bold">Cloud</span>
               </span>
@@ -125,16 +126,16 @@ const Navbar: React.FC = () => {
                   <div key={link.name} className="relative group px-1">
                     {link.children ? (
                       <div className="relative">
-                        <button
+                        <Link
+                          href={link.path}
                           className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 flex items-center space-x-1 group-hover:bg-white/5 ${pathname.startsWith(link.path) && link.path !== '/'
                             ? 'text-[#f97316]'
                             : 'text-slate-300 hover:text-white'
                             }`}
-                          aria-label={`Toggle ${link.name} Dropdown`}
                         >
                           <span>{link.name}</span>
                           <ChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-300 opacity-70" />
-                        </button>
+                        </Link>
 
                         <div className="absolute left-0 mt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transform group-hover:translate-y-0 translate-y-2 transition-all duration-200 ease-out z-50">
                           <div className="bg-[#151515]/95 backdrop-blur-xl rounded-2xl border border-white/10 shadow-2xl overflow-hidden ring-1 ring-white/5 p-2">
@@ -142,7 +143,7 @@ const Navbar: React.FC = () => {
                               <Link
                                 key={child.name}
                                 href={child.path}
-                                onClick={() => handleNavigation(child.path)}
+                                onClick={closeMenu}
                                 className="block px-4 py-3 text-sm text-slate-400 hover:bg-white/10 hover:text-white rounded-xl transition-all"
                               >
                                 <span className="block font-medium">{child.name}</span>
@@ -179,15 +180,14 @@ const Navbar: React.FC = () => {
               <button
                 aria-label="Open Search"
                 onClick={() => setIsSearchOpen(true)}
-                className="hidden lg:flex items-center space-x-2 text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 px-3 py-2 rounded-full transition-colors border border-transparent hover:border-white/10 active:bg-white/20"
+                className="hidden lg:flex items-center justify-center text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 p-2.5 rounded-full transition-colors border border-transparent hover:border-white/10 active:bg-white/20"
               >
                 <Search size={18} />
-                <span className="text-xs text-slate-500 hidden xl:inline-block pr-1">⌘K</span>
               </button>
 
               {/* Auth Section - Only render user profile after hydration */}
               {isHydrated && isAuthenticated && user ? (
-                <div className="relative">
+                <div className="relative" ref={profileRef}>
                   <button
                     aria-label="Toggle Profile Dropdown"
                     onClick={() => setIsProfileOpen(!isProfileOpen)}
@@ -215,21 +215,34 @@ const Navbar: React.FC = () => {
                           <p className="text-slate-500 text-xs truncate">{user.email}</p>
                         </div>
                         <div className="p-2">
-                          <Link href="/pages/profile" onClick={() => setIsProfileOpen(false)}>
-                            <button aria-label="Go to Profile" className="w-full text-left px-4 py-2.5 text-sm text-slate-300 hover:bg-white/5 hover:text-[#f97316] rounded-xl flex items-center gap-3 transition-colors">
-                              <User size={16} /> Hồ sơ cá nhân
-                            </button>
+                          <Link
+                            href="/pages/profile"
+                            onClick={() => setIsProfileOpen(false)}
+                            className="w-full text-left px-4 py-2.5 text-sm text-slate-300 hover:bg-white/5 hover:text-[#f97316] rounded-xl flex items-center gap-3 transition-colors"
+                          >
+                            <User size={16} /> Hồ sơ cá nhân
                           </Link>
-
-                          <button aria-label="Manage Services" className="w-full text-left px-4 py-2.5 text-sm text-slate-300 hover:bg-white/5 hover:text-[#f97316] rounded-xl flex items-center gap-3 transition-colors">
+                          <Link
+                            href="/pages/profile"
+                            onClick={() => setIsProfileOpen(false)}
+                            className="w-full text-left px-4 py-2.5 text-sm text-slate-300 hover:bg-white/5 hover:text-[#f97316] rounded-xl flex items-center gap-3 transition-colors"
+                          >
                             <ChartNetwork size={16} /> Quản lý dịch vụ
-                          </button>
-                          <button aria-label="View Notifications" className="w-full text-left px-4 py-2.5 text-sm text-slate-300 hover:bg-white/5 hover:text-[#f97316] rounded-xl flex items-center gap-3 transition-colors">
+                          </Link>
+                          <Link
+                            href="/pages/profile"
+                            onClick={() => setIsProfileOpen(false)}
+                            className="w-full text-left px-4 py-2.5 text-sm text-slate-300 hover:bg-white/5 hover:text-[#f97316] rounded-xl flex items-center gap-3 transition-colors"
+                          >
                             <Bell size={16} /> Thông báo
-                          </button>
-                          <button aria-label="Account Settings" className="w-full text-left px-4 py-2.5 text-sm text-slate-300 hover:bg-white/5 hover:text-[#f97316] rounded-xl flex items-center gap-3 transition-colors">
+                          </Link>
+                          <Link
+                            href="/pages/profile"
+                            onClick={() => setIsProfileOpen(false)}
+                            className="w-full text-left px-4 py-2.5 text-sm text-slate-300 hover:bg-white/5 hover:text-[#f97316] rounded-xl flex items-center gap-3 transition-colors"
+                          >
                             <Settings size={16} /> Cài đặt tài khoản
-                          </button>
+                          </Link>
                         </div>
                         <div className="p-2 border-t border-white/5">
                           <button aria-label="Log Out" onClick={handleLogout} className="w-full text-left px-4 py-2.5 text-sm text-red-400 hover:bg-red-500/10 hover:text-red-300 rounded-xl flex items-center gap-3 transition-colors">
@@ -262,7 +275,7 @@ const Navbar: React.FC = () => {
             <Home size={22} />
             <span className="text-[10px] font-medium">Trang chủ</span>
           </Link>
-          <Link href="/pages/products" onClick={closeMenu} className={`flex flex-col items-center justify-center space-y-1 w-full h-full ${pathname.startsWith('/products') ? 'text-[#f97316]' : 'text-slate-400'}`}>
+          <Link href="/pages/products" onClick={closeMenu} className={`flex flex-col items-center justify-center space-y-1 w-full h-full ${pathname.startsWith('/pages/products') ? 'text-[#f97316]' : 'text-slate-400'}`}>
             <LayoutGrid size={22} />
             <span className="text-[10px] font-medium">Sản phẩm</span>
           </Link>
@@ -271,20 +284,20 @@ const Navbar: React.FC = () => {
               {isOpen ? <X size={26} /> : <Menu size={26} />}
             </div>
           </button>
-          <Link href="/pages/blog" onClick={closeMenu} className={`flex flex-col items-center justify-center space-y-1 w-full h-full ${pathname.startsWith('/blog') ? 'text-[#f97316]' : 'text-slate-400'}`}>
+          <Link href="/pages/blog" onClick={closeMenu} className={`flex flex-col items-center justify-center space-y-1 w-full h-full ${pathname.startsWith('/pages/blog') ? 'text-[#f97316]' : 'text-slate-400'}`}>
             <BookOpen size={22} />
             <span className="text-[10px] font-medium">Bài viết</span>
           </Link>
 
           {isAuthenticated ? (
-            <Link href="/pages/profile" onClick={closeMenu} className={`flex flex-col items-center justify-center space-y-1 w-full h-full ${pathname === '/profile' ? 'text-[#f97316]' : 'text-slate-400'}`}>
-              <div className={`w-6 h-6 rounded-full overflow-hidden border ${pathname === '/profile' ? 'border-[#f97316]' : 'border-transparent'}`}>
+            <Link href="/pages/profile" onClick={closeMenu} className={`flex flex-col items-center justify-center space-y-1 w-full h-full ${pathname === '/pages/profile' ? 'text-[#f97316]' : 'text-slate-400'}`}>
+              <div className={`w-6 h-6 rounded-full overflow-hidden border ${pathname === '/pages/profile' ? 'border-[#f97316]' : 'border-transparent'}`}>
                 {user?.avatar && <Image src={user.avatar} alt="Me" width={24} height={24} className="w-full h-full object-cover" />}
               </div>
               <span className="text-[10px] font-medium">Tôi</span>
             </Link>
           ) : (
-            <Link href="/auth/login" onClick={closeMenu} className={`flex flex-col items-center justify-center space-y-1 w-full h-full ${pathname.startsWith('/login') ? 'text-[#f97316]' : 'text-slate-400'}`}>
+            <Link href="/auth/login" onClick={closeMenu} className={`flex flex-col items-center justify-center space-y-1 w-full h-full ${pathname.startsWith('/auth/login') ? 'text-[#f97316]' : 'text-slate-400'}`}>
               <User size={22} />
               <span className="text-[10px] font-medium">Tài khoản</span>
             </Link>
@@ -306,7 +319,7 @@ const Navbar: React.FC = () => {
               {/* User Header on Mobile Menu */}
               {isAuthenticated && user && (
                 <div className="mb-8 bg-white/5 border border-white/10 rounded-2xl p-4 flex items-center justify-between">
-                  <Link href="/profile" onClick={closeMenu} className="flex items-center gap-3 grow">
+                  <Link href="/pages/profile" onClick={closeMenu} className="flex items-center gap-3 grow">
                     {user.avatar && <Image src={user.avatar} alt={user.fullName} width={48} height={48} className="rounded-full border-2 border-[#f97316]" />}
                     <div>
                       <h3 className="text-white font-bold">{user.fullName}</h3>
@@ -369,7 +382,7 @@ const Navbar: React.FC = () => {
                                   <Link
                                     key={child.name}
                                     href={child.path}
-                                    onClick={() => handleNavigation(child.path)}
+                                    onClick={closeMenu}
                                     className="block px-4 py-3 rounded-lg text-sm text-slate-300 hover:text-[#f97316] hover:bg-white/5 transition-colors"
                                   >
                                     {child.name}

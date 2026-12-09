@@ -72,7 +72,7 @@ const BlogPageContent: React.FC = () => {
             <div className="container mx-auto px-4">
                 {/* Header */}
                 <div className="text-center mb-12 pt-10">
-                    <h1 className="text-3xl md:text-4xl font-bold text-white mb-4">Kiến Thức & Tin Tức Công Nghệ</h1>
+                    <h1 className="text-3xl md:text-4xl font-bold text-white mb-4">Kiến thức & tin tức công nghệ</h1>
                     <p className="text-slate-400 text-base md:text-lg max-w-2xl mx-auto">
                         Tổng hợp các bài viết hướng dẫn quản trị VPS, bảo mật Server và tin tức khuyến mãi mới nhất.
                     </p>

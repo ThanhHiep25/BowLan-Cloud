@@ -129,10 +129,10 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => {
                           router.push(`/pages/search?q=${encodeURIComponent(term)}`);
                           onClose();
                         }}
-                        className="w-full text-left px-3 py-3 rounded-xl text-slate-300 hover:bg-white/5 hover:text-primary transition-colors flex items-center justify-between group"
+                        className="w-full text-left px-3 py-3 rounded-xl text-slate-300 hover:bg-white/5 hover:text-[#f97316] transition-colors flex items-center justify-between group"
                       >
                         <div className="flex items-center gap-3">
-                          <Clock size={16} className="text-slate-500 group-hover:text-primary/70" />
+                          <Clock size={16} className="text-slate-500 group-hover:text-[#f97316]/70" />
                           <span>{term}</span>
                         </div>
                         <ArrowRight size={14} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all text-slate-500" />
@@ -157,11 +157,11 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => {
                                 onClick={() => handleSuggestionClick(`/pages/products/${plan.id}`)}
                                 className="w-full text-left px-3 py-3 rounded-xl hover:bg-white/5 transition-colors flex items-center gap-3 group"
                               >
-                                <div className="p-2 bg-white/5 rounded-lg border border-white/5 group-hover:border-primary/30 group-hover:bg-primary/10 transition-colors">
-                                  <Server size={18} className="text-slate-400 group-hover:text-primary" />
+                                <div className="p-2 bg-white/5 rounded-lg border border-white/5 group-hover:border-[#f97316]/30 group-hover:bg-[#f97316]/10 transition-colors">
+                                  <Server size={18} className="text-slate-400 group-hover:text-[#f97316]" />
                                 </div>
                                 <div className="grow">
-                                  <div className="text-slate-200 font-medium group-hover:text-primary">{plan.name}</div>
+                                  <div className="text-slate-200 font-medium group-hover:text-[#f97316]">{plan.name}</div>
                                   <div className="text-xs text-slate-500">{plan.price} &bull; {plan.type}</div>
                                 </div>
                                 <CornerDownLeft size={14} className="text-slate-600 opacity-0 group-hover:opacity-100" />
@@ -184,11 +184,11 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => {
                                 onClick={() => handleSuggestionClick(`/pages/blog?q=${encodeURIComponent(post.title)}`)}
                                 className="w-full text-left px-3 py-3 rounded-xl hover:bg-white/5 transition-colors flex items-center gap-3 group"
                               >
-                                <div className="p-2 bg-white/5 rounded-lg border border-white/5 group-hover:border-secondary/30 group-hover:bg-secondary/10 transition-colors">
-                                  <FileText size={18} className="text-slate-400 group-hover:text-secondary" />
+                                <div className="p-2 bg-white/5 rounded-lg border border-white/5 group-hover:border-[#0ea5e9]/30 group-hover:bg-[#0ea5e9]/10 transition-colors">
+                                  <FileText size={18} className="text-slate-400 group-hover:text-[#0ea5e9]" />
                                 </div>
                                 <div className="grow">
-                                  <div className="text-slate-200 font-medium group-hover:text-secondary line-clamp-1">{post.title}</div>
+                                  <div className="text-slate-200 font-medium group-hover:text-[#0ea5e9] line-clamp-1">{post.title}</div>
                                   <div className="text-xs text-slate-500">{post.date}</div>
                                 </div>
                               </button>
@@ -204,7 +204,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => {
                         type="button"
                         aria-label="Search Advanced"
                         onClick={handleSearchSubmit}
-                        className="mt-2 text-primary hover:text-primary-hover text-sm font-medium flex items-center justify-center gap-1 mx-auto"
+                        className="mt-2 text-[#f97316] hover:text-[#ea580c] text-sm font-medium flex items-center justify-center gap-1 mx-auto"
                       >
                         Tìm kiếm nâng cao <ArrowRight size={14} />
                       </button>

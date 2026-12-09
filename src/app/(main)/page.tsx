@@ -4,29 +4,23 @@
 import React, { useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Shield, Zap, Globe, Clock, ArrowRight, Server, Cpu, Lock, Info, Activity, Router, Network, MapPin, Building2 } from 'lucide-react';
-
-
-
-
-
-
-// Use native elements to avoid animation/runtime overhead
+import { Shield, Zap, Globe, Clock, ArrowRight, Server, Cpu, Lock, Info, Router, Network, MapPin } from 'lucide-react';
+import CircuitBoard from '@/components/cirboard/CircuitBoard';
 
 const features = [
   {
     icon: <Zap className="h-8 w-8 text-[#f97316]" />,
-    title: "Cloud Server Tốc Độ Cao",
+    title: "Cloud Server tốc độ cao",
     description: "Hạ tầng NVMe Enterprise RAID 10 kết hợp CPU Platinum mới nhất, cam kết hiệu năng xử lý vượt trội."
   },
   {
     icon: <Shield className="h-8 w-8 text-[#0ea5e9]" />,
-    title: "Anti-DDoS Đa Lớp",
+    title: "Anti-DDoS đa lớp",
     description: "Công nghệ lọc AI Filter chặn đứng các cuộc tấn công TCP/UDP Flood, bảo vệ Layer 4 & Layer 7 tuyệt đối."
   },
   {
     icon: <Globe className="h-8 w-8 text-green-400" />,
-    title: "Hạ Tầng Đa Quốc Gia",
+    title: "Hạ tầng đa quốc gia",
     description: "Datacenter chuẩn Tier 3 tại Hà Nội, TP.HCM, Singapore và US. Kết nối mạng nội địa và quốc tế ổn định."
   },
   {
@@ -36,14 +30,7 @@ const features = [
   }
 ];
 
-// const itemVariants = {
-//   hidden: { opacity: 0, y: 0 },
-//   visible: { opacity: 1, y: 0, transition: { duration: 0.1 } }
-// };
-
 const HomePage: React.FC = () => {
-
-
   // SEO Optimization
   useEffect(() => {
     document.title = "BowlanCloud - Dịch vụ Cloud Server, Proxy & Anti-DDoS Tốc Độ Cao Số 1 VN";
@@ -54,62 +41,59 @@ const HomePage: React.FC = () => {
     }
   }, []);
 
-
-
-
   return (
     <div className="bg-[#0a0a0a] overflow-x-hidden">
       {/* Hero Section */}
-      <section className="relative pt-0 h-screen pb-30 md:pt-10 md:pb-32 flex flex-col content-center items-center justify-center  overflow-hidden">
+      <section className="relative min-h-screen pt-28 md:pt-32 flex flex-col justify-between overflow-hidden">
         {/* Background Overlay */}
-        <div className="absolute inset-0 z-0 overflow-hidden">
-          <div className="absolute inset-0 bg-[#0a0a0a]/85 z-10"></div>
-          <div className="absolute top-1/4 right-1/4 w-64 h-64 md:w-96 md:h-96 z-10 rounded-full" style={{ background: 'radial-gradient(closest-side, rgba(249,115,22,0.25), rgba(249,115,22,0) 70%)' }} />
-          <div className="absolute bottom-0 left-0 w-64 h-64 md:w-96 md:h-96 z-10 rounded-full" style={{ background: 'radial-gradient(closest-side, rgba(14,165,233,0.25), rgba(14,165,233,0) 70%)' }} />
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+          <div className="absolute inset-0 bg-[#0a0a0a]/80 z-10"></div>
+          <CircuitBoard color="#f97316" opacity={0.07} className="z-0" />
+          <div
+            className="absolute -top-32 left-1/2 -translate-x-1/2 w-[640px] h-[420px] md:w-[900px] md:h-[520px] z-10 rounded-full blur-3xl"
+            style={{ background: 'radial-gradient(closest-side, rgba(249,115,22,0.16), rgba(14,165,233,0.08) 55%, transparent 100%)' }}
+          />
         </div>
 
-        <div className="container relative mx-auto px-4 z-20">
+        <div className="container relative mx-auto px-4 z-20 my-auto py-8 md:py-12">
           <div
             className="flex flex-wrap items-center justify-center text-center w-full lg:w-10/12 mx-auto"
           >
-
-            <h1 className="text-white font-extrabold text-4xl sm:text-5xl md:text-7xl leading-tight mb-2 md:mb-6 tracking-tight w-full">
-              Nền Tảng <span className="text-gradient">Cloud Server</span> & <br className="hidden md:block" />
-              <span className="text-white">Anti-DDoS</span> Số 1 Việt Nam
+            <h1 className="text-white font-extrabold text-4xl sm:text-5xl md:text-7xl leading-tight mb-4 md:mb-6 tracking-tight w-full">
+              Nền tảng <span className="text-gradient">Cloud Server</span> & <br className="hidden md:block" />
+              <span className="text-white">Anti-DDoS</span> số 1 Việt Nam
             </h1>
 
-            <p className="mt-4 text-base sm:text-lg md:text-xl text-slate-400 mb-4 md:mb-10 max-w-3xl mx-auto leading-relaxed px-4 w-full">
-              Cung cấp giải pháp thuê <strong>Máy chủ vật lý</strong>, <strong>Cloud Server</strong>, <strong>Proxy</strong> và máy chủ vật lý.
-              Hệ thống quản lý tự động, khởi tạo trong 30 giây.
+            <p className="mt-2 text-base sm:text-lg md:text-xl text-slate-400 mb-6 md:mb-10 max-w-2xl mx-auto leading-relaxed px-4 w-full">
+              Giải pháp thuê <strong>Máy chủ vật lý</strong>, <strong>Cloud Server</strong>, <strong>Proxy</strong> và <strong>Anti-DDoS</strong> hiệu năng cao với hệ thống quản trị tự động.
             </p>
 
             <div className="flex flex-col sm:flex-row justify-center gap-4 px-4 sm:px-0 w-full">
-              <Link href="/pages/products" className="relative overflow-hidden group bg-[#f97316] text-white font-bold py-3.5 px-8 md:py-4 md:px-10 rounded-lg shadow-lg shadow-[#f97316]/30 transition-all flex items-center justify-center gap-2 transform hover:-translate-y-1 active:scale-95">
-                <span className="relative z-10 flex items-center gap-2"><Zap size={20} /> Xem Bảng Giá</span>
+              <Link href="/pages/products" className="relative overflow-hidden group bg-[#f97316] hover:bg-[#ea580c] text-white font-bold py-3.5 px-8 md:py-4 md:px-10 rounded-lg shadow-lg shadow-[#f97316]/25 transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5 active:scale-95">
+                <span className="relative z-10 flex items-center gap-2"><Zap size={20} /> Xem bảng giá</span>
                 <div className="absolute inset-0 bg-white/20 transform -translate-x-full skew-x-12 group-hover:animate-shine" />
               </Link>
-              <Link href="#why-choose-us" className="bg-[#0ea5e9] hover:bg-sky-600 text-white font-bold py-3.5 px-8 md:py-4 md:px-10 rounded-lg shadow-lg shadow-[#0ea5e9]/30 transition-all transform hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-2">
+              <Link href="#why-choose-us" className="bg-white/5 hover:bg-white/10 text-white border border-white/15 font-semibold py-3.5 px-8 md:py-4 md:px-10 rounded-lg transition-all transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2">
                 <Info size={20} /> Tìm hiểu thêm
-              </Link>
-              <Link href="/pages/partners" className="bg-white/10 text-white border border-white/20 font-bold py-3.5 px-8 md:py-4 md:px-10 rounded-lg hover:bg-white/20 transition-all flex items-center justify-center gap-2 active:scale-95">
-                <ArrowRight size={20} /> Đối tác
               </Link>
             </div>
           </div>
         </div>
 
-        <div className="py-3 md:py-8 bg-[#171717] border-y border-white/5 w-full bottom-0 absolute" style={{ contain: 'layout style paint' }}>
+        <div className="relative z-20 py-4 md:py-7 bg-[#111111]/90 backdrop-blur-md border-y border-white/5 w-full" style={{ contain: 'layout style paint' }}>
           <div className="container mx-auto px-4">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4 text-center">
               {[
-                { label: "Khách hàng", value: "10k+", color: "text-[#f97316]" },
-                { label: "Cloud Server Active", value: "50k+", color: "text-[#0ea5e9]" },
-                { label: "Gbps Anti-DDoS", value: "200+", color: "text-green-500" },
-                { label: "Uptime SLA", value: "99.9%", color: "text-slate-400" }
+                { label: "Khách hàng", value: "10k", suffix: "+" },
+                { label: "Cloud Server Active", value: "50k", suffix: "+" },
+                { label: "Gbps Anti-DDoS", value: "200", suffix: "+" },
+                { label: "Uptime SLA", value: "99.99", suffix: "%" }
               ].map((stat, idx) => (
                 <div key={idx} className="p-1 md:p-2">
-                  <div className="text-3xl md:text-4xl font-bold text-white mb-2">{stat.value}</div>
-                  <div className={`${stat.color} text-xs md:text-sm font-semibold uppercase tracking-wider`}>{stat.label}</div>
+                  <div className="text-3xl md:text-4xl font-bold text-white mb-1">
+                    {stat.value}<span className="text-[#f97316]">{stat.suffix}</span>
+                  </div>
+                  <div className="text-slate-400 text-xs md:text-sm font-medium uppercase tracking-wider">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -122,7 +106,7 @@ const HomePage: React.FC = () => {
           <div
             className="text-center mb-12 md:mb-16"
           >
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 md:mb-6">Tại sao nên thuê Cloud Server tại <span className="text-[#f97316]">BowLanCloud</span>?</h2>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 md:mb-6">Tại sao nên thuê Cloud Server tại <span className="text-[#f97316]">BowlanCloud</span>?</h2>
             <p className="text-slate-400 max-w-2xl mx-auto text-base md:text-lg px-4">
               Chúng tôi cam kết mang lại chất lượng dịch vụ tốt nhất với chi phí tối ưu nhất cho doanh nghiệp của bạn.
             </p>
@@ -157,15 +141,9 @@ const HomePage: React.FC = () => {
         <div className="container mx-auto px-4 relative z-10">
           {/* Peering Part */}
           <div className="mb-20 md:mb-24">
-            <div
-              className="text-center mb-12"
-            >
-              <div className="inline-flex items-center space-x-2 bg-[#f97316]/10 border border-[#f97316]/20 rounded-full px-4 py-1 mb-4">
-                <Activity size={14} className="text-[#f97316]" />
-                <span className="text-[#f97316] text-xs font-bold uppercase tracking-wider">Connectivity</span>
-              </div>
+            <div className="text-center mb-12">
               <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
-                Hạ tầng mạng <span className="text-[#f97316]">Peering</span> Đa Hướng
+                Hạ tầng mạng <span className="text-[#f97316]">Peering</span> đa hướng
               </h2>
               <p className="text-slate-400 max-w-3xl mx-auto text-base md:text-lg px-4">
                 Kết nối trực tiếp (Direct Connect) tới 3 nhà cung cấp dịch vụ Internet lớn nhất Việt Nam.
@@ -173,26 +151,31 @@ const HomePage: React.FC = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-5xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
               {[
-                { name: "Viettel IDC", imgURL: '/viettel_400x400.jpg', color: "bg-red-600", textColor: "text-red-500", bgSoft: "bg-red-500/10" },
-                { name: "VNPT Data", imgURL: '/vnpt_400x400.jpg', color: "bg-blue-600", textColor: "text-blue-500", bgSoft: "bg-blue-500/10" },
-                { name: "FPT Telecom", imgURL: '/fpt_400x400.png', color: "bg-orange-600", textColor: "text-orange-500", bgSoft: "bg-orange-500/10" }
+                { name: "Viettel IDC", imgURL: '/viettel_400x400.jpg', hoverBorder: "hover:border-red-500/40" },
+                { name: "VNPT IDC", imgURL: '/vnpt_400x400.jpg', hoverBorder: "hover:border-sky-500/40" },
+                { name: "FPT Telecom", imgURL: '/fpt_400x400.png', hoverBorder: "hover:border-orange-500/40" }
               ].map((isp, idx) => (
                 <div
                   key={idx}
-                  className={`group relative overflow-hidden rounded-2xl p-6 md:p-8 border border-white/5 ${isp.bgSoft} hover:border-white/20 transition-all`}
+                  className={`group rounded-2xl p-6 bg-[#111111] border border-white/10 ${isp.hoverBorder} transition-all duration-300`}
                 >
-                  <div className="flex flex-col items-center text-center">
-                    <div className={`w-30 h-30 rounded-xl ${isp.color} flex items-center justify-center mb-4 shadow-lg shadow-black/50`}>
-                      <Image src={isp.imgURL} alt={isp.name} width={120} height={120} className="object-contain rounded-xl" loading="lazy" />
+                  <div className="flex items-center gap-4 mb-5">
+                    <div className="w-16 h-16 shrink-0 rounded-xl overflow-hidden border border-white/10 bg-white">
+                      <Image src={isp.imgURL} alt={isp.name} width={64} height={64} className="w-full h-full object-contain" loading="lazy" />
                     </div>
-                    <h3 className={`text-2xl font-extrabold ${isp.textColor} mb-2`}>{isp.name}</h3>
-                    <p className="text-slate-300 text-sm">Băng thông trong nước <br /><strong>10 Gbps+</strong></p>
-                    <div className="mt-4 flex items-center space-x-2 text-xs text-slate-400 bg-black/30 px-3 py-1 rounded-full">
-                      <div className="w-2 h-2 rounded-full bg-green-500 motion-safe:animate-pulse"></div>
-                      <span>Low Latency &lt; 5ms</span>
+                    <div className="text-left">
+                      <h3 className="text-lg font-bold text-white">{isp.name}</h3>
+                      <p className="text-slate-400 text-xs mt-0.5">Direct Peering</p>
                     </div>
+                  </div>
+                  <div className="pt-4 border-t border-white/5 flex items-center justify-between text-xs">
+                    <span className="text-slate-300 font-medium">Băng thông <strong className="text-white">10 Gbps+</strong></span>
+                    <span className="inline-flex items-center gap-1.5 text-slate-400">
+                      <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+                      &lt; 5ms
+                    </span>
                   </div>
                 </div>
               ))}
@@ -201,13 +184,7 @@ const HomePage: React.FC = () => {
 
           {/* Data Center Part */}
           <div>
-            <div
-              className="text-center mb-12"
-            >
-              <div className="inline-flex items-center space-x-2 bg-[#0ea5e9]/10 border border-[#0ea5e9]/20 rounded-full px-4 py-1 mb-4">
-                <Building2 size={14} className="text-[#0ea5e9]" />
-                <span className="text-[#0ea5e9] text-xs font-bold uppercase tracking-wider">Infrastructure</span>
-              </div>
+            <div className="text-center mb-12">
               <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
                 Hệ thống Data Center đạt chuẩn <span className="text-[#0ea5e9]">Tier 3</span>
               </h2>
@@ -217,59 +194,53 @@ const HomePage: React.FC = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 max-w-4xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
               {/* Hanoi */}
-              <div className="bg-[#0f0f0f] rounded-3xl p-2 border border-white/10 shadow-2xl hover:shadow-lg transition-shadow">
-                <div className="relative bg-[#171717] rounded-[20px] p-6 md:p-8 overflow-hidden h-full">
-                  <div className="absolute top-0 right-0 w-32 h-32 -mr-10 -mt-10 rounded-full" style={{ background: 'radial-gradient(closest-side, rgba(239,68,68,0.2), rgba(239,68,68,0) 70%)' }}></div>
-                  <div className="flex items-start justify-between mb-8 relative z-10">
-                    <div>
-                      <h3 className="text-2xl md:text-3xl font-bold text-white mb-1">Hà Nội</h3>
-                      <span className="text-slate-500 flex items-center gap-1"><MapPin size={14} /> Miền Bắc</span>
-                    </div>
-                    <div className="bg-white/5 p-3 rounded-xl border border-white/5">
-                      <Server className="text-red-500 h-8 w-8" />
-                    </div>
+              <div className="rounded-2xl bg-[#111111] border border-white/10 hover:border-red-500/40 p-6 md:p-8 transition-colors duration-300">
+                <div className="flex items-start justify-between pb-6 mb-6 border-b border-white/5">
+                  <div>
+                    <h3 className="text-2xl md:text-3xl font-bold text-white mb-1">Hà Nội</h3>
+                    <span className="text-slate-400 text-sm flex items-center gap-1.5"><MapPin size={14} className="text-red-500" /> Miền Bắc</span>
                   </div>
-                  <ul className="space-y-3 relative z-10">
-                    <li className="flex items-center text-slate-300 text-sm">
-                      <Router size={16} className="mr-3 text-slate-500" /> Viettel IDC Hòa Lạc
-                    </li>
-                    <li className="flex items-center text-slate-300 text-sm">
-                      <Router size={16} className="mr-3 text-slate-500" /> VNPT IDC Nam Thăng Long
-                    </li>
-                    <li className="flex items-center text-slate-300 text-sm">
-                      <Network size={16} className="mr-3 text-slate-500" /> Kết nối quốc tế: HK, JP
-                    </li>
-                  </ul>
+                  <div className="bg-white/5 p-3 rounded-xl border border-white/10">
+                    <Server className="text-red-500 h-7 w-7" />
+                  </div>
                 </div>
+                <ul className="space-y-3">
+                  <li className="flex items-center text-slate-300 text-sm">
+                    <Router size={16} className="mr-3 text-slate-500 shrink-0" /> Viettel IDC Hòa Lạc
+                  </li>
+                  <li className="flex items-center text-slate-300 text-sm">
+                    <Router size={16} className="mr-3 text-slate-500 shrink-0" /> VNPT IDC Nam Thăng Long
+                  </li>
+                  <li className="flex items-center text-slate-300 text-sm">
+                    <Network size={16} className="mr-3 text-slate-500 shrink-0" /> Kết nối quốc tế: HK, JP
+                  </li>
+                </ul>
               </div>
 
               {/* HCMC */}
-              <div className="bg-[#0f0f0f] rounded-3xl p-2 border border-white/10 shadow-2xl hover:shadow-lg transition-shadow">
-                <div className="relative bg-[#171717]  rounded-[20px] p-6 md:p-8 overflow-hidden h-full">
-                  <div className="absolute top-0 right-0 w-32 h-32 -mr-10 -mt-10 rounded-full" style={{ background: 'radial-gradient(closest-side, rgba(14,165,233,0.2), rgba(14,165,233,0) 70%)' }}></div>
-                  <div className="flex items-start justify-between mb-8 relative z-10">
-                    <div>
-                      <h3 className="text-2xl md:text-3xl font-bold text-white mb-1">TP. Hồ Chí Minh</h3>
-                      <span className="text-slate-500 flex items-center gap-1"><MapPin size={14} /> Miền Nam</span>
-                    </div>
-                    <div className="bg-white/5 p-3 rounded-xl border border-white/5">
-                      <Server className="text-[#0ea5e9] h-8 w-8" />
-                    </div>
+              <div className="rounded-2xl bg-[#111111] border border-white/10 hover:border-sky-500/40 p-6 md:p-8 transition-colors duration-300">
+                <div className="flex items-start justify-between pb-6 mb-6 border-b border-white/5">
+                  <div>
+                    <h3 className="text-2xl md:text-3xl font-bold text-white mb-1">TP. Hồ Chí Minh</h3>
+                    <span className="text-slate-400 text-sm flex items-center gap-1.5"><MapPin size={14} className="text-[#0ea5e9]" /> Miền Nam</span>
                   </div>
-                  <ul className="space-y-3 relative z-10">
-                    <li className="flex items-center text-slate-300 text-sm">
-                      <Router size={16} className="mr-3 text-slate-500" /> FPT Data Center Tân Thuận
-                    </li>
-                    <li className="flex items-center text-slate-300 text-sm">
-                      <Router size={16} className="mr-3 text-slate-500" /> Viettel IDC Bình Dương
-                    </li>
-                    <li className="flex items-center text-slate-300 text-sm">
-                      <Network size={16} className="mr-3 text-slate-500" /> Kết nối quốc tế: SG, US
-                    </li>
-                  </ul>
+                  <div className="bg-white/5 p-3 rounded-xl border border-white/10">
+                    <Server className="text-[#0ea5e9] h-7 w-7" />
+                  </div>
                 </div>
+                <ul className="space-y-3">
+                  <li className="flex items-center text-slate-300 text-sm">
+                    <Router size={16} className="mr-3 text-slate-500 shrink-0" /> FPT Data Center Tân Thuận
+                  </li>
+                  <li className="flex items-center text-slate-300 text-sm">
+                    <Router size={16} className="mr-3 text-slate-500 shrink-0" /> Viettel IDC Bình Dương
+                  </li>
+                  <li className="flex items-center text-slate-300 text-sm">
+                    <Network size={16} className="mr-3 text-slate-500 shrink-0" /> Kết nối quốc tế: SG, US
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
@@ -282,7 +253,7 @@ const HomePage: React.FC = () => {
           <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
             <div className="lg:w-1/2 w-full">
               <div className="relative">
-                <div className="absolute -inset-4 rotate-6 rounded-2xl opacity-50" style={{ background: 'linear-gradient(90deg, rgba(249,115,22,0.35), rgba(14,165,233,0.35))' }}></div>
+                <div className="absolute -inset-2 rounded-2xl bg-linear-to-tr from-[#f97316]/15 via-transparent to-[#0ea5e9]/15 blur-xl" />
                 <Image
                   src="/data-center-16692836603261584616341.jpg"
                   alt="Server Room"
@@ -313,7 +284,7 @@ const HomePage: React.FC = () => {
                 </li>
               </ul>
               <div className="flex justify-center lg:justify-start">
-                <Link href="/pages/products" className="text-[#f97316] font-bold hover:text-white transition-colors inline-flex items-center">
+                <Link href="/pages/products?tab=M%C3%A1y%20ch%E1%BB%A7%20v%E1%BA%ADt%20l%C3%BD" className="text-[#f97316] font-bold hover:text-white transition-colors inline-flex items-center">
                   Xem cấu hình chi tiết <ArrowRight size={18} className="ml-2" />
                 </Link>
               </div>
@@ -322,9 +293,6 @@ const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Testimonials Slider */}
-
-
       {/* Call to Action */}
       <section className="py-16 md:py-20 bg-[#0a0a0a]" style={{ contentVisibility: 'auto', contain: 'layout paint style' }}>
         <div className="container mx-auto px-4">
@@ -332,17 +300,17 @@ const HomePage: React.FC = () => {
             <div className="absolute top-0 right-0 -mt-20 -mr-20 w-64 md:w-80 h-64 md:h-80 rounded-full" style={{ background: 'radial-gradient(closest-side, rgba(249,115,22,0.25), rgba(249,115,22,0) 70%)' }}></div>
             <div className="absolute bottom-0 left-0 -mb-20 -ml-20 w-64 md:w-80 h-64 md:h-80 rounded-full" style={{ background: 'radial-gradient(closest-side, rgba(14,165,233,0.25), rgba(14,165,233,0) 70%)' }}></div>
 
-            <div className="relative z-10 flex flex-col md:flex-col items-center justify-center gap-10 text-center md:text-left">
-              <div className="text-center">
+            <div className="relative z-10 flex flex-col items-center justify-center gap-10 text-center">
+              <div>
                 <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Sẵn sàng triển khai dự án của bạn?</h2>
                 <p className="text-slate-400 text-base md:text-lg">
                   Khởi tạo Cloud Server ngay lập tức với hệ thống tự động hóa 100%.
                   Dùng thử miễn phí 3 ngày đầu tiên.
                 </p>
               </div>
-              <div className=" flex justify-center md:justify-center w-full">
+              <div className="flex justify-center w-full">
                 <Link href="/pages/products" className="group w-60 flex items-center justify-center gap-2 bg-[#f97316] text-white font-bold py-4 px-8 rounded-lg hover:bg-[#ea580c] shadow-lg shadow-[#f97316]/30 transition-all active:scale-95">
-                  Đăng Ký Ngay <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  Đăng ký ngay <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
             </div>

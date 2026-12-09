@@ -38,12 +38,12 @@ const PartnersPage: React.FC = () => {
   }, [pathname]);
 
   return (
-    <div className="bg-dark min-h-screen mt-10 pb-20">
+    <div className="bg-[#0a0a0a] min-h-screen pt-20 pb-20">
       {/* Hero Partners */}
-      <section className="py-16 md:py-24 bg-linear-to-b from-dark-light to-dark border-b border-white/5">
+      <section className="py-16 md:py-24 bg-linear-to-b from-[#111111] to-[#0a0a0a] border-b border-white/5">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white mb-6">
-            Hợp tác cùng <span className="text-[#f97316]">BowLan</span>
+            Hợp tác cùng <span className="text-[#f97316]">BowlanCloud</span>
           </h1>
           <p className="text-slate-400 text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-10">
             Cùng nhau phát triển và chia sẻ lợi nhuận. Hệ thống Affiliate hoa hồng cao nhất thị trường và API mạnh mẽ cho Developer.
@@ -61,7 +61,7 @@ const PartnersPage: React.FC = () => {
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">Cộng tác viên bán hàng</h2>
             <p className="text-slate-400 mb-8 leading-relaxed text-base md:text-lg">
-              Kiếm tiền thụ động dễ dàng bằng cách giới thiệu khách hàng sử dụng dịch vụ tại BowLanCloud.
+              Kiếm tiền thụ động dễ dàng bằng cách giới thiệu khách hàng sử dụng dịch vụ tại BowlanCloud.
               Hoa hồng trọn đời lên đến <span className="text-white font-bold">20%</span> cho mỗi hóa đơn thanh toán thành công.
             </p>
             <ul className="space-y-4 mb-10">
@@ -78,25 +78,24 @@ const PartnersPage: React.FC = () => {
                 Cookie lưu trữ 90 ngày, Last Click
               </li>
             </ul>
-            <Link href="/pages/affiliate">
-              <button 
-              type="button"
+            <Link
+              href="/pages/affiliate"
               aria-label="Register as Affiliate"
-              className="bg-[#f97316] hover:bg-[#ea580c] text-white px-8 py-4 rounded-lg font-bold transition-colors shadow-lg shadow-[#f97316]/20 w-full md:w-auto">
-                Đăng ký làm CTV ngay
-              </button>
+              className="inline-block text-center bg-[#f97316] hover:bg-[#ea580c] text-white px-8 py-4 rounded-lg font-bold transition-colors shadow-lg shadow-[#f97316]/20 w-full md:w-auto"
+            >
+              Đăng ký làm CTV ngay
             </Link>
           </div>
           <div className="w-full md:w-1/2">
-            <div className="bg-dark-light p-6 md:p-8 rounded-3xl border border-white/10 shadow-2xl relative">
+            <div className="bg-[#111111] p-6 md:p-8 rounded-3xl border border-white/10 shadow-2xl relative">
               <div className="absolute -top-10 -right-10 w-40 h-40 bg-[#f97316]/20 rounded-full blur-3xl"></div>
               <div className="grid grid-cols-2 gap-4 md:gap-6 relative z-10">
-                <div className="bg-dark p-4 md:p-6 rounded-2xl text-center border border-white/5">
+                <div className="bg-[#0a0a0a] p-4 md:p-6 rounded-2xl text-center border border-white/5">
                   <Users className="mx-auto h-8 w-8 md:h-10 md:w-10 text-[#0ea5e9] mb-4" />
                   <h4 className="text-white font-bold text-2xl md:text-3xl mb-1">1.500+</h4>
                   <span className="text-slate-500 text-xs md:text-sm font-medium">Đối tác hoạt động</span>
                 </div>
-                <div className="bg-dark p-4 md:p-6 rounded-2xl text-center border border-white/5">
+                <div className="bg-[#0a0a0a] p-4 md:p-6 rounded-2xl text-center border border-white/5">
                   <DollarSign className="mx-auto h-8 w-8 md:h-10 md:w-10 text-[#f97316] mb-4" />
                   <h4 className="text-white font-bold text-2xl md:text-3xl mb-1">5 Tỷ+</h4>
                   <span className="text-slate-500 text-xs md:text-sm font-medium">Hoa hồng đã chi trả</span>

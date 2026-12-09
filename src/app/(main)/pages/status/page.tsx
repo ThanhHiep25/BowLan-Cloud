@@ -37,14 +37,14 @@ const StatusPage: React.FC = () => {
     }, []);
 
     return (
-        <div className="bg-dark min-h-screen py-12 md:py-20">
+        <div className="bg-[#0a0a0a] min-h-screen pt-28 pb-16">
             <div className="container mx-auto px-4 max-w-4xl">
                 <div className="text-center mb-12">
                     <div className="inline-flex items-center justify-center p-3 bg-green-500/10 rounded-full mb-4">
                         <Activity className="text-green-500 w-8 h-8" />
                     </div>
                     <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">Trạng thái hệ thống</h1>
-                    <p className="text-slate-400">Cập nhật thời gian thực về hoạt động của hạ tầng BowLan</p>
+                    <p className="text-slate-400">Cập nhật thời gian thực về hoạt động của hạ tầng BowlanCloud</p>
                 </div>
 
                 {/* Main Status Banner */}
@@ -61,7 +61,7 @@ const StatusPage: React.FC = () => {
                 </div>
 
                 {/* Uptime History Graph (Mock Visual) */}
-                <div className="bg-dark-light border border-white/10 rounded-2xl p-6 mb-10">
+                <div className="bg-[#111111] border border-white/10 rounded-2xl p-6 mb-10">
                     <div className="flex justify-between items-center mb-4">
                         <h3 className="font-bold text-white">Uptime 90 ngày qua</h3>
                         <span className="text-green-400 text-sm font-bold">99.99%</span>
@@ -91,11 +91,11 @@ const StatusPage: React.FC = () => {
                 {/* Core Services */}
                 <div className="mb-10">
                     <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-                        <Globe size={20} className="text-primary" /> Dịch vụ cốt lõi
+                        <Globe size={20} className="text-[#f97316]" /> Dịch vụ cốt lõi
                     </h3>
                     <div className="grid gap-4">
                         {SERVICES.map((service, idx) => (
-                            <div key={idx} className="bg-dark-light border border-white/10 rounded-xl p-4 flex items-center justify-between">
+                            <div key={idx} className="bg-[#111111] border border-white/10 rounded-xl p-4 flex items-center justify-between">
                                 <span className="font-bold text-slate-200">{service.name}</span>
                                 <div className="flex items-center gap-4">
                                     <span className="text-sm text-slate-400 hidden sm:block">{service.uptime} uptime</span>
@@ -111,11 +111,11 @@ const StatusPage: React.FC = () => {
                 {/* Data Centers */}
                 <div>
                     <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-                        <Server size={20} className="text-secondary" /> Cloud Data Centers
+                        <Server size={20} className="text-[#0ea5e9]" /> Cloud Data Centers
                     </h3>
                     <div className="grid gap-4">
                         {REGIONS.map((region, idx) => (
-                            <div key={idx} className="bg-dark-light border border-white/10 rounded-xl p-4 flex items-center justify-between">
+                            <div key={idx} className="bg-[#111111] border border-white/10 rounded-xl p-4 flex items-center justify-between">
                                 <div className="flex items-center gap-3">
                                     <span className={`w-2 h-2 rounded-full ${region.status === 'operational' ? 'bg-green-500 animate-pulse' : 'bg-yellow-500'}`}></span>
                                     <span className="font-bold text-slate-200">{region.name}</span>
@@ -138,7 +138,7 @@ const StatusPage: React.FC = () => {
                 </div>
 
                 <div className="mt-12 text-center text-sm text-slate-500">
-                    <p>Sự cố khẩn cấp? Liên hệ ngay <span className="text-primary">1900-8888</span> hoặc <span className="text-primary">support@bowlan.net</span></p>
+                    <p>Sự cố khẩn cấp? Liên hệ ngay <span className="text-[#f97316]">0937.349.707</span> hoặc <span className="text-[#f97316]">support@bowlan.net</span></p>
                 </div>
             </div>
         </div>
